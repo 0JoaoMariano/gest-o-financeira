@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Pro</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Chart.js + Plugin de Labels -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== BARRA LATERAL ===== -->
+    <aside class="sidebar">
+      <div>
+        <h2>💰 Finance Pro</h2>
+        <ul>
+          <li class="menu-item active" data-section="dashboard">Dashboard</li>
+          <li class="menu-item" data-section="contas">Contas</li>
+          <li class="menu-item" data-section="categorias">Categorias</li>
+          <li class="menu-item" data-section="transacoes">Transações</li>
+        </ul>
+      </div>
+      <button id="logout-btn" class="logout-btn">Sair</button>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="dashboard-section">
+        <h1>Dashboard</h1>
+
+        <!-- Resumo -->
+        <div class="resumo-grid">
+          <div class="resumo-card entrada">
+            <h3>Entradas</h3>
+            <p id="resumo-entradas">R$ 0,00</p>
+          </div>
+          <div class="resumo-card saida">
+            <h3>Saídas</h3>
+            <p id="resumo-saidas">R$ 0,00</p>
+          </div>
+          <div class="resumo-card saldo">
+            <h3>Saldo Total</h3>
+            <p id="resumo-saldo">R$ 0,00</p>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-dashboard">
+          <label for="filtroDataInicio">De:</label>
+          <input type="date" id="filtroDataInicio">
+          
+          <label for="filtroDataFim">Até:</label>
+          <input type="date" id="filtroDataFim">
+          
+          <label for="filtroCategoria">Categoria:</label>
+          <select id="filtroCategoria">
+            <option value="">Todas</option>
+          </select>
+
+          <label for="filtroBanco">Banco:</label>
+          <select id="filtroBanco">
+            <option value="">Todos</option>
+          </select>
+
+          <button id="aplicarFiltros">Filtrar</button>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="graficos-grid">
+          <div class="grafico-container">
+            <h3>Despesas por Categoria</h3>
+            <canvas id="grafico-categorias"></canvas>
+          </div>
+
+          <div class="grafico-container">
+            <h3>Distribuição de Saldos por Banco</h3>
+            <canvas id="grafico-bancos"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTAS ===== -->
+      <section id="contas-section" class="hidden">
+        <h2>Contas</h2>
+        <form id="conta-form">
+          <input type="text" id="conta-nome" placeholder="Nome da conta" required>
+          <input type="number" id="conta-saldo" placeholder="Saldo inicial" required>
+          <button type="submit">Adicionar</button>
+        </form>
+        <ul id="lista-contas"></ul>
+      </section>
+
+      <!-- ===== CATEGORIAS ===== -->
+      <section id="categorias-section" class="hidden">
+        <h2>Categorias</h2>
+        <form id="categoria-form">
+          <input type="text" id="categoria-nome" placeholder="Nome da categoria" required>
+          <button type="submit">Adicionar</button>
+        </form>
+        <ul id="lista-categorias"></ul>
+      </section>
+
+      <!-- ===== TRANSAÇÕES ===== -->
+      <section id="transacoes-section" class="hidden">
+        <h1>Transações</h1>
+
+        <!-- Formulário -->
+        <div class="card transacao-form-card">
+          <h3>Adicionar Transação</h3>
+          <form id="transaction-form">
+            <input type="text" id="desc" placeholder="Descrição" required>
+            <input type="number" id="amount" placeholder="Valor" required>
+            <select id="type" required>
+              <option value="entrada">Entrada</option>
+              <option value="saida">Saída</option>
+            </select>
+            <select id="conta-selecionada" required></select>
+            <select id="categoria-selecionada" required></select>
+            <input type="date" id="date" required>
+            <button type="submit">Adicionar</button>
+          </form>
+        </div>
+
+        <!-- Tabela -->
+        <div class="card transacao-tabela-card">
+          <h3>Histórico de Transações</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+                <th>Conta</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>

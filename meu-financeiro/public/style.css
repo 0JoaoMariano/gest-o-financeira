@@ -1,0 +1,296 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== LOGIN E CADASTRO ===== */
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 300px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.login-box button {
+  width: 100%;
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #059669;
+}
+
+/* ===== DASHBOARD ===== */
+body {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  background: #1e293b;
+  color: white;
+  width: 220px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin: 15px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+  color: #10b981;
+}
+
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+.content {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+/* ===== TABELAS E BOTÕES ===== */
+.transacao-tabela-card table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.transacao-tabela-card th,
+.transacao-tabela-card td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+/* ===== CARDS E RESUMO ===== */
+.resumo-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.resumo-card {
+  flex: 1;
+  min-width: 200px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.resumo-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #1e293b;
+}
+
+.resumo-card p {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.resumo-card.entrada p {
+  color: #10b981;
+}
+
+.resumo-card.saida p {
+  color: #ef4444;
+}
+
+.resumo-card.saldo p {
+  color: #0f172a;
+}
+
+/* ===== GRÁFICOS ===== */
+.graficos-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.grafico-container {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Diminuir altura do canvas dos gráficos */
+.grafico-container canvas {
+  max-height: 250px;
+}
+
+/* ===== FORMULÁRIOS ===== */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.transacao-form-card form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.transacao-tabela-card th {
+  background: #f0f4f8;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.transacao-tabela-card td {
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.transacao-tabela-card tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* ===== CATEGORIAS ===== */
+#lista-categorias,
+#lista-contas {
+  list-style: none;
+  padding-left: 0;
+}
+
+#lista-categorias li,
+#lista-contas li {
+  background: #f9fafb;
+  padding: 10px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ===== FILTROS ===== */
+.filtros-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filtros-dashboard label {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.filtros-dashboard input,
+.filtros-dashboard select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.hidden {
+  display: none;
+}
